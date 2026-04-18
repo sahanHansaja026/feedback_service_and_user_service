@@ -1,0 +1,10 @@
+---
+key: "feedback-1.0.0"
+name : "feedback"
+displayName : "feedback"
+description: "feedback"
+version: "1.0.0"
+serviceUrl: "https://{MI_HOST}:{MI_PORT}/feedback"
+definitionType: "OAS3"
+securityType: "BASIC"
+mutualSSLEnabled: false

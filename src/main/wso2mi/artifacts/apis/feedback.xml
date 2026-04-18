@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<api context="/feedback" name="FeedbackAPI" xmlns="http://ws.apache.org/ns/synapse">
+
+    <!-- POST /feedback (Create feedback) -->
+    <resource methods="POST" uri-template="/">
+        <inSequence>
+
+            <log level="full"/>
+
+            <payloadFactory media-type="json">
+                <format>
+                    {
+                        "feedbackId": "5001",
+                        "userId": "$1",
+                        "message": "$2",
+                        "status": "saved"
+                    }
+                </format>
+                <args>
+                    <arg evaluator="json" expression="$.userId"/>
+                    <arg evaluator="json" expression="$.message"/>
+                </args>
+            </payloadFactory>
+
+            <respond/>
+        </inSequence>
+
+        <faultSequence/>
+    </resource>
+
+    <!-- GET /feedback/user/{id} -->
+    <resource methods="GET" uri-template="/user/{id}">
+        <inSequence>
+
+            <payloadFactory media-type="json">
+                <format>
+                    {
+                        "userId": "$1",
+                        "feedbacks": [
+                            {
+                                "feedbackId": "5001",
+                                "message": "Great app!"
+                            },
+                            {
+                                "feedbackId": "5002",
+                                "message": "Nice UI!"
+                            }
+                        ]
+                    }
+                </format>
+
+                <args>
+                    <arg evaluator="xml" expression="get-property('uri.var.id')"/>
+                </args>
+            </payloadFactory>
+
+            <respond/>
+        </inSequence>
+
+        <faultSequence/>
+    </resource>
+
+</api>

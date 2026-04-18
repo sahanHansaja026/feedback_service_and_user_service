@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<api context="/users" name="UserAPI" xmlns="http://ws.apache.org/ns/synapse">
+
+    <!-- GET users (all) -->
+    <resource methods="GET" uri-template="/">
+        <inSequence>
+            <payloadFactory media-type="json">
+                <format>
+                    {
+                        "message": "All users list",
+                        "users": []
+                    }
+                </format>
+                <args/>
+            </payloadFactory>
+            <respond/>
+        </inSequence>
+        <faultSequence/>
+    </resource>
+
+    <!-- CREATE user -->
+    <resource methods="POST" uri-template="/">
+        <inSequence>
+            <payloadFactory media-type="json">
+                <format>
+                    {
+                        "id": "123",
+                        "name": "Sahan",
+                        "status": "User created"
+                    }
+                </format>
+                <args/>
+            </payloadFactory>
+            <respond/>
+        </inSequence>
+        <faultSequence/>
+    </resource>
+
+    <!-- GET user by ID -->
+    <resource methods="GET" uri-template="/{id}">
+        <inSequence>
+            <payloadFactory media-type="json">
+                <format>
+                    {
+                        "id": "$1",
+                        "name": "Sahan"
+                    }
+                </format>
+                <args>
+                    <arg evaluator="xml" expression="get-property('uri.var.id')"/>
+                </args>
+            </payloadFactory>
+            <respond/>
+        </inSequence>
+        <faultSequence/>
+    </resource>
+
+</api>
